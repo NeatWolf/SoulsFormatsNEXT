@@ -308,9 +308,10 @@ namespace SoulsFormats
         /// </summary>
         public void ApplyParamdef(PARAMDEF paramdef)
         {
-            AppliedParamdef = paramdef;
+            // Assign only after all rows parse successfully; a failed paramdef must not make callers think this PARAM is writable.
             foreach (Row row in Rows)
-                row.ReadCells(RowReader, AppliedParamdef, ulong.MaxValue);
+                row.ReadCells(RowReader, paramdef, ulong.MaxValue);
+            AppliedParamdef = paramdef;
         }
 
         /// <summary>
@@ -379,9 +380,10 @@ namespace SoulsFormats
         {
             if (!paramdef.VersionAware)
                 throw new Exception("PARAMDEF must be version aware to apply with a regulation version");
-            AppliedParamdef = paramdef;
+            // Assign only after all rows parse successfully; a failed paramdef must not make callers think this PARAM is writable.
             foreach (Row row in Rows)
-                row.ReadCells(RowReader, AppliedParamdef, version);
+                row.ReadCells(RowReader, paramdef, version);
+            AppliedParamdef = paramdef;
         }
 
         /// <summary>

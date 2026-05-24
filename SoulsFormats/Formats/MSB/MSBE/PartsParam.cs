@@ -3352,7 +3352,16 @@ namespace SoulsFormats
                 {
                     base.GetIndices(msb, entries);
                     UnkPartIndices = MSB.FindIndices(this, entries.Parts, UnkPartNames);
-                    UnkT54PartIndex = MSB.FindIndex(entries.Parts, UnkT54PartName);
+                    try
+                    {
+                        UnkT54PartIndex = MSB.FindIndex(entries.Parts, UnkT54PartName);
+                    }
+                    catch (KeyNotFoundException)
+                    {
+                        // Some public Elden Ring maps carry dangling T54-style asset refs in the shipped data.
+                        // Keep the write permissive here so the rest of the map can serialize.
+                        UnkT54PartIndex = -1;
+                    }
                 }
             }
         }
